@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Save, Edit2, X, MapPin, Phone, Mail, Globe, Loader2, Facebook, MessageCircle, Radio, Youtube } from 'lucide-react';
 import axios from 'axios';
 import { API_BASE_URL } from '../../components/Api';
+import { alertSuccess, alertError } from "../../utils/alert";
 
 const AddContact = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -47,17 +48,17 @@ const AddContact = () => {
       const res = await axios.put(`${API_BASE_URL}/contact/info`, contactData);
       if (res.data.success) {
         setIsEditing(false);
-        alert("Contact information updated successfully!");
+        alertSuccess("Contact information updated successfully!");
       }
     } catch (error) {
       console.error('Error saving contact info:', error);
       if (error.response?.data?.errors) {
         setErrors(error.response.data.errors);
         const errorMessage = error.response?.data?.message || "Please fix the validation errors";
-        alert(errorMessage);
+        alertError(errorMessage);
       } else {
         const errorMessage = error.response?.data?.message || error.message || "Failed to update contact information";
-        alert(errorMessage);
+        alertError(errorMessage);
       }
     } finally {
       setSaving(false);

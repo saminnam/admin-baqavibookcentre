@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Users, Search, Eye, Edit2, Trash2, X, Shield, Mail, Phone, CheckCircle, XCircle, ToggleLeft, ToggleRight, Loader2, RefreshCw, MoreVertical } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertSuccess, alertError } from "../../utils/alert";
 
 
 const ManageUsers = () => {
@@ -42,7 +43,7 @@ const ManageUsers = () => {
 
   const openDelete = (user) => {
     if (user.email === "admin@example.com") {
-      alert("Cannot delete default admin!");
+      alertError("Cannot delete default admin!");
       return;
     }
     setDeletingUser(user);
@@ -63,7 +64,7 @@ const ManageUsers = () => {
       if (selectedUser) setSelectedUser(null);
       closeDelete();
     } catch {
-      alert("Failed to delete user");
+      alertError("Failed to delete user");
     }
   };
 
@@ -74,7 +75,7 @@ const ManageUsers = () => {
       await axios.put(`${API_BASE_URL}/admin-users/${id}`, { status: newStatus });
       setUsers(users.map(u => u._id === id ? { ...u, status: newStatus } : u));
     } catch {
-      alert("Failed to update status");
+      alertError("Failed to update status");
     }
   };
 
@@ -82,11 +83,11 @@ const ManageUsers = () => {
     e.preventDefault();
     try {
       await axios.put(`${API_BASE_URL}/admin-users/${editingUser._id}`, editingUser);
-      alert("User updated successfully!");
+      alertSuccess("User updated successfully!");
       setEditingUser(null);
       fetchUsers();
     } catch {
-      alert("Failed to update user");
+      alertError("Failed to update user");
     }
   };
 

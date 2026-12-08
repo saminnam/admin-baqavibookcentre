@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { confirmAction } from "../../utils/alert";
 import { Shield, Plus, Edit, Trash2, CheckSquare, Square, Loader2 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
 
@@ -20,6 +21,10 @@ const availablePermissions = [
 
   // Orders
   { id: "order-list", label: "Order Management" },
+
+  // Coupons
+  { id: "manage-coupons", label: "Manage Coupons" },
+  { id: "add-coupon", label: "Add Coupon" },
 
   // Sellers & Enquiries
   { id: "manage-sellers", label: "Seller Management" },
@@ -134,8 +139,11 @@ const RolesAndPermissions = () => {
     setIsEditing(true);
   };
 
-  const handleDelete = async (roleId) => {
-    if (!window.confirm("Are you sure you want to delete this role?")) return;
+  const handleDelete = (roleId) => {
+    confirmAction("Are you sure you want to delete this role?", () => deleteRole(roleId), { title: "Delete Role", confirmText: "Delete" });
+  };
+
+  const deleteRole = async (roleId) => {
     try {
       await axios.delete(`${API_BASE_URL}/roles/${roleId}`);
       toast.success("Role deleted successfully!");

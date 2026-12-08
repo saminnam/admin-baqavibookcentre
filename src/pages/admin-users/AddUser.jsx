@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { UserPlus, Shield, Mail, Phone, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertSuccess, alertError } from "../../utils/alert";
 
 const AddUser = ({ onUserAdded }) => {
   const [formData, setFormData] = useState({
@@ -63,20 +64,20 @@ const AddUser = ({ onUserAdded }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (passwordStrength < 100) {
-      alert("Password does not meet requirements.");
+      alertError("Password does not meet requirements.");
       return;
     }
 
     setLoading(true);
     try {
       await axios.post(`${API_BASE_URL}/admin-users`, formData);
-      alert("User created successfully!");
+      alertSuccess("User created successfully!");
       setFormData({ name: "", email: "", phone: "", password: "", role: "", status: "active" });
       setPasswordStrength(0);
       setPasswordError("");
       if (onUserAdded) onUserAdded();  
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to create user.");
+      alertError(err.response?.data?.message || "Failed to create user.");
     } finally {
       setLoading(false);
     }

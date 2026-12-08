@@ -6,6 +6,7 @@ import {
   CheckCircle, Clock, RotateCcw, Filter, ArrowUpDown
 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertError } from "../../utils/alert";
 
 const ManageEnquiry = () => {
   const [enquiries, setEnquiries] = useState([]);
@@ -36,7 +37,7 @@ const ManageEnquiry = () => {
         if (selectedEnquiry) setSelectedEnquiry(null);
       }
     } catch (error) {
-      alert("Failed to update status");
+      alertError("Failed to update status");
     }
   };
 
@@ -59,7 +60,7 @@ const ManageEnquiry = () => {
       if (selectedEnquiry) setSelectedEnquiry(null);
       closeDelete();
     } catch (error) {
-      alert("Failed to delete");
+      alertError("Failed to delete");
     }
   };
 

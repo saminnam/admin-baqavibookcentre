@@ -14,7 +14,8 @@ import {
   Tag,
   ShoppingBasket,
   UserKey,
-  Settings
+  Settings,
+  TicketPercent
 } from "lucide-react";
 import logo from "../assets/logos/logo-bg.png";
 
@@ -140,6 +141,23 @@ const navItems = [
     children: [],
     link: "/website-users",
     permission: "website-users",
+  },
+  {
+    icon: <TicketPercent className="text-2xl text-gray-600 dark:text-gray-400" />,
+    label: "Coupons",
+    children: [
+      {
+        label: "Manage Coupons",
+        link: "/manage-coupons",
+        permission: "manage-coupons",
+      },
+      {
+        label: "Add Coupon",
+        link: "/add-coupon",
+        permission: "add-coupon",
+      },
+    ],
+    permission: "manage-coupons",
   },
   {
     icon: <Settings className="text-2xl text-gray-600 dark:text-gray-400" />,

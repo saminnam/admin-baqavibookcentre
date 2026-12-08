@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
-  Package, Search, Eye, Trash2, CheckCircle, Truck, Clock, X, Mail, MapPin, Phone, User, Ban, Send
+  Package, Search, Eye, Trash2, CheckCircle, Truck, Clock, X, Mail, MapPin, Phone, User, Ban, Send, Tag
 } from "lucide-react";
 
 import { API_BASE_URL } from "../../components/Api";
 import InvoicePreview from "../../components/InvoicePreview";
+import { alertSuccess, alertError } from "../../utils/alert";
 
 
 const ManageOrders = () => {
@@ -72,10 +73,10 @@ const ManageOrders = () => {
       await fetchOrders();
       if (selectedOrder && selectedOrder._id === deletingOrder._id) setSelectedOrder(null);
       closeDelete();
-      alert("Order deleted successfully!");
+      alertSuccess("Order deleted successfully!");
     } catch (error) {
       console.error(error);
-      alert("Order deletion failed");
+      alertError("Order deletion failed");
     }
   };
 
@@ -87,10 +88,10 @@ const ManageOrders = () => {
       fetchOrders();
       
       if (selectedOrder) setSelectedOrder(null);
-      alert(`Order updated to ${newStatus} and email notification sent!`);
+      alertSuccess(`Order updated to ${newStatus} and email notification sent!`);
     } catch (error) {
       console.error(error);
-      alert("Status update failed");
+      alertError("Status update failed");
     }
 
   };
@@ -120,7 +121,7 @@ const ManageOrders = () => {
       setConfirmingOrder(null);
     } catch (error) {
       console.error(error);
-      alert("Status update failed");
+      alertError("Status update failed");
     }
   };
 
@@ -130,10 +131,10 @@ const ManageOrders = () => {
     try {
       await axios.post(`${API_BASE_URL}/invoice/send/${selectedOrder._id}`);
       setShowInvoice(false);
-      alert("Invoice sent successfully to customer!");
+      alertSuccess("Invoice sent successfully to customer!");
     } catch (error) {
       console.error("Failed to send invoice:", error);
-      alert("Failed to send invoice");
+      alertError("Failed to send invoice");
     }
   }; 
 
@@ -312,6 +313,35 @@ const ManageOrders = () => {
                       </div>
                     </div>
                  </Section>
+
+                 {selectedOrder.coupon?.code && (
+                   <Section title="Coupon Applied" icon={<Tag size={16}/>}>
+                      <div className="bg-green-50 p-5 rounded-3xl border border-green-200 space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="font-bold text-slate-600">Code</span>
+                          <span className="font-black font-mono text-slate-800">{selectedOrder.coupon.code}</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="font-bold text-slate-600">Discount</span>
+                          <span className="font-black text-green-600">
+                            {selectedOrder.coupon.discountType === "percentage"
+                              ? `${selectedOrder.coupon.discountValue}%`
+                              : `₹${selectedOrder.coupon.discountValue}`}
+                            {" "}(-₹{selectedOrder.coupon.discountAmount})
+                          </span>
+                        </div>
+                        {selectedOrder.coupon.freeShipping && (
+                          <p className="text-[11px] font-black uppercase text-blue-600">Includes free shipping</p>
+                        )}
+                        {selectedOrder.subtotal != null && (
+                          <div className="border-t border-green-200 pt-2 flex justify-between text-sm">
+                            <span className="font-bold text-slate-600">Subtotal</span>
+                            <span className="font-bold text-slate-700">₹{selectedOrder.subtotal}</span>
+                          </div>
+                        )}
+                      </div>
+                   </Section>
+                 )}
               </div>
             </div>
 

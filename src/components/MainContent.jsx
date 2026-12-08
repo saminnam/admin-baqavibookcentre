@@ -4,6 +4,7 @@ import { RiMenuFoldLine } from "react-icons/ri";
 import { FaRegBell } from "react-icons/fa";
 import { CgLogOut } from "react-icons/cg";
 import { useNotification } from "../context/NotificationContext";
+import { confirmAction } from "../utils/alert";
 
 const MainContent = ({
   sidebarExpanded,
@@ -46,13 +47,12 @@ const MainContent = ({
   }, []);
 
   const handleLogout = () => {
-    const confirmLogout = window.confirm("Do you want to logout?");
-    if (confirmLogout) {
+    confirmAction("Do you want to logout?", () => {
       localStorage.removeItem("adminToken");
       localStorage.removeItem("adminUser");
       localStorage.removeItem("rememberedEmail");
       navigate("/");
-    }
+    }, { title: "Logout", confirmText: "Logout" });
   };
 
   const getGreeting = () => {

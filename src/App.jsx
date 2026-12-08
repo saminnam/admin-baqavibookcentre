@@ -15,6 +15,7 @@ import ManageSellers from "./pages/seller-details/ManageSeller";
 import AddProduct from "./pages/products/AddProduct";
 import ManageProducts from "./pages/products/ManageProducts";
 import ToastNotification from "./modals/ToastNotification";
+import AlertHost from "./modals/AlertHost";
 import AddContact from "./pages/enquiry/AddContact";
 import ManageWebsiteUsers from "./pages/website-users/ManageWebsiteUsers";
 import RolesAndPermissions from "./pages/roles/RolesAndPermissions";
@@ -23,6 +24,8 @@ import ManageOfferHeroSlides from "./pages/offer-hero-slides/ManageOfferHeroSlid
 import AddCategory from "./pages/categories/AddCategory";
 import ManageCategories from "./pages/categories/ManageCategories";
 import NotificationsPage from "./pages/notifications/NotificationsPage";
+import ManageCoupons from "./pages/coupons/ManageCoupons";
+import CouponForm from "./pages/coupons/CouponForm";
 import Settings from "./pages/settings/Settings";
 import { NotificationProvider } from "./context/NotificationContext";
 
@@ -233,6 +236,36 @@ const App = () => {
           }
         />
         <Route
+          path="/manage-coupons"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <ManageCoupons />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/add-coupon"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <CouponForm />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/edit-coupon/:id"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <CouponForm />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/settings"
           element={
             <ProtectedRoute>
@@ -244,6 +277,7 @@ const App = () => {
         />
       </Routes>
       <ToastNotification />
+      <AlertHost />
     </NotificationProvider>
   );
 };

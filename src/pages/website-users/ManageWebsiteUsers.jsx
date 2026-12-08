@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Users, Search, Eye, Trash2, X, Mail, Calendar, RefreshCw, Loader2 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertError } from "../../utils/alert";
 
 const ManageWebsiteUsers = () => {
   const [users, setUsers] = useState([]);
@@ -46,7 +47,7 @@ const ManageWebsiteUsers = () => {
       if (selectedUser) setSelectedUser(null);
       closeDelete();
     } catch {
-      alert("Failed to delete user");
+      alertError("Failed to delete user");
     }
   };
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { X, Download, Send } from "lucide-react";
+import { alertSuccess, alertError } from "../utils/alert";
 
 const InvoicePreview = ({ order, companyInfo, onClose, onSendInvoice }) => {
   if (!order || !companyInfo) return null;
@@ -10,10 +11,10 @@ const InvoicePreview = ({ order, companyInfo, onClose, onSendInvoice }) => {
   const handleSendInvoice = async () => {
     try {
       await onSendInvoice();
-      alert("Invoice sent successfully!");
+      alertSuccess("Invoice sent successfully!");
     } catch (error) {
       console.error("Failed to send invoice:", error);
-      alert("Failed to send invoice");
+      alertError("Failed to send invoice");
     }
   };
 

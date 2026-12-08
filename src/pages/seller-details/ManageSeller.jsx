@@ -19,6 +19,7 @@ import {
   Clock as ClockIcon,
 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertError } from "../../utils/alert";
 
 const ManageSellers = () => {
   const [sellers, setSellers] = useState([]);
@@ -59,7 +60,7 @@ const ManageSellers = () => {
       setSellers(sellers.filter((s) => s._id !== deletingSeller._id));
       closeDelete();
     } catch (error) {
-      alert("Delete failed");
+      alertError("Delete failed");
     }
   };
 

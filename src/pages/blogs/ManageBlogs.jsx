@@ -13,6 +13,7 @@ import {
   Link as LinkIcon,
 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertError } from "../../utils/alert";
 
 const ManageBlogs = () => {
   const [blogs, setBlogs] = useState([]);
@@ -45,7 +46,7 @@ const ManageBlogs = () => {
       setBlogs(data);
     } catch (err) {
       console.error("Failed to fetch blogs:", err.message);
-      alert(`Error fetching blogs: ${err.response?.data?.message || err.message}`);
+      alertError(`Error fetching blogs: ${err.response?.data?.message || err.message}`);
     }
   };
 
@@ -83,7 +84,7 @@ const ManageBlogs = () => {
       fetchBlogs();
     } catch (err) {
       console.error("Delete error:", err.message);
-      alert(`Error deleting blog: ${err.response?.data?.message || err.message}`);
+      alertError(`Error deleting blog: ${err.response?.data?.message || err.message}`);
     }
   };
 
@@ -137,7 +138,7 @@ const ManageBlogs = () => {
     } catch (err) {
       console.error("Submit error:", err.message);
       const errorMessage = err.response?.data?.message || err.message || "Error saving blog post";
-      alert(`Error: ${errorMessage}`);
+      alertError(`Error: ${errorMessage}`);
     }
   };
 

@@ -15,6 +15,7 @@ import {
   AlignLeft,
 } from "lucide-react";
 import { API_BASE_URL } from "../../components/Api";
+import { alertError } from "../../utils/alert";
 
 const AddBlog = () => {
   const [form, setForm] = useState({
@@ -152,7 +153,7 @@ const AddBlog = () => {
       console.error("Blog submission error:", err);
       const errorMessage = err.response?.data?.message || err.message || "Failed to add blog. Please try again.";
       setErrors({ submit: errorMessage });
-      alert(`Error: ${errorMessage}`);
+      alertError(`Error: ${errorMessage}`);
     } finally {
       setLoading(false);
     }
